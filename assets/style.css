@@ -88,17 +88,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 1.15rem;
 }
 .nav-brand:hover { text-decoration: none; }
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 0.75rem;
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(8px);
-}
-.brand-mark svg { width: 1.35rem; height: 1.35rem; }
 
 .nav-links { display: flex; align-items: center; gap: 0.25rem; }
 .nav-links a {
@@ -136,12 +125,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   -webkit-backdrop-filter: blur(18px) saturate(1.4);
   border-bottom-color: var(--line);
   box-shadow: var(--shadow);
-}
-.navbar.scrolled .brand-mark {
-  background: var(--primary-soft);
-  border-color: transparent;
-  color: var(--primary);
-  backdrop-filter: none;
 }
 .navbar.scrolled .nav-links a { text-shadow: none; }
 .navbar.scrolled .nav-links a:hover { background: var(--primary-soft); }
@@ -334,19 +317,6 @@ html.dark .btn-primary { color: #06131f; }
 
 /* profile */
 .profile-card { text-align: center; }
-.profile-avatar {
-  width: 5rem;
-  height: 5rem;
-  margin: 0.25rem auto 0.8rem;
-  display: grid;
-  place-items: center;
-  border-radius: 1.4rem;
-  background: linear-gradient(145deg, var(--primary), hsl(calc(var(--hue) + 28) 72% 38%));
-  color: #fff;
-  box-shadow: 0 16px 32px -16px hsl(var(--hue) 78% 42% / 0.65);
-}
-html.dark .profile-avatar { color: #06131f; }
-.profile-avatar svg { width: 2.6rem; height: 2.6rem; }
 .profile-card h2 { margin: 0; font-size: 1.3rem; letter-spacing: -0.02em; }
 .profile-sub { margin: 0.2rem 0 0.65rem; color: var(--text-3); font-size: 0.8rem; }
 .profile-bio { margin: 0 0 1rem; color: var(--text-2); font-size: 0.86rem; line-height: 1.7; }
