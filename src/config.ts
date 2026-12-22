@@ -220,8 +220,8 @@ export const navBarConfig: NavBarConfig = {
 };
 
 export const profileConfig: ProfileConfig = {
-	avatar: "/brand/author-avatar.svg", // 文字头像（站点保持无图标）
-	name: "ValleyRain",
+	avatar: "/brand/author-avatar.jpg",
+	name: "mmm",
 	bio: VALLEYRAIN.tagline,
 	typewriter: {
 		enable: false,
