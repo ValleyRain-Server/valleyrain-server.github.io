@@ -1,0 +1,358 @@
+---
+/**
+ * /download/ 下载页
+ *
+ * 事实来源：
+ * - 版本号 / 作者 / 仓库 / QQ 群：ValleyRain-Server-Core 仓库 README 与 docs
+ * - 发行包名：ValleyRain-win-x64.zip / ValleyRain-win-arm64.zip
+ * - 许可：Apache License 2.0
+ */
+import { latestChangelogDate } from "../data/valleyrain-changelog";
+import { docsUrl } from "../data/valleyrain-docs";
+import {
+	packageContents,
+	releaseLinks,
+	systemRequirements,
+	valleyrain,
+} from "../data/valleyrain-info";
+import { VALLEYRAIN } from "../constants/valleyrain";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { url } from "../utils/url-utils";
+import { Icon } from "astro-icon/components";
+
+const installGuideHref = url("/posts/valleyrain-install-guide/");
+const faqHref = url("/faq/");
+const changelogHref = url("/changelog/");
+const docsHref = url("/docs/");
+const pluginMarketHref = VALLEYRAIN.pluginMarket;
+
+const screenshots = [
+	{ src: url("/brand/screenshots/home.jpg"), alt: "WebUI 概览：实时玩家、TICK、内存与运行时长" },
+	{ src: url("/brand/screenshots/instances.jpg"), alt: "多实例面板：实例创建、启停与端口状态" },
+	{ src: url("/brand/screenshots/plugins.jpg"), alt: "插件列表：.vsp 插件加载状态与操作" },
+	{ src: url("/brand/screenshots/market.jpg"), alt: "SMAPI mod 市场：Forge / Nexus 目录与链接安装" },
+];
+
+const releaseRows = [
+	{
+		label: "版本号",
+		value: `${valleyrain.versionDisplay}（实验性版本）`,
+	},
+	{ label: "发行包", value: `${valleyrain.zipName} / ${valleyrain.zipNameArm64}` },
+	{ label: "目标平台", value: "Windows Server Core / 普通 Windows（x64 / ARM64）" },
+	{
+		label: "构建方式",
+		value: "dotnet publish -c Release -r win-x64 / win-arm64 --self-contained",
+	},
+	{ label: "许可", value: "Apache License 2.0（游戏程序集不在授权范围）" },
+];
+
+const installSteps = [
+	{
+		title: "下载发行包",
+		desc: `从上方渠道下载最新版发行包，按系统架构选择 ${valleyrain.zipName} 或 ${valleyrain.zipNameArm64}。`,
+	},
+	{
+		title: "完整解压",
+		desc: "把压缩包**整体解压**到一个可写目录（例如 D:\\ValleyRain\\）。服务端本体、WebUI、Content、frp 与运行时依赖都在包内。",
+	},
+	{
+		title: "启动多实例面板",
+		desc: "运行 `ValleyRain.exe --panel` 单独启动面板（默认 `http://127.0.0.1:24640/`），也可以加 `--tui` 进入终端主控界面；直接运行 `ValleyRain.exe --watchdog` 则启动默认实例。",
+	},
+	{
+		title: "在面板里创建并启动实例",
+		desc: "每个实例隔离在 `instances/<id>/`，拥有独立的配置、存档、日志、插件、mod 与端口。未启动的实例也能通过面板 `/i/<id>/` 离线管理。",
+	},
+	{
+		title: "安装插件与 Mod",
+		desc: "把 `.vsp` 插件放入 `instances/<id>/plugins/`，把 SMAPI mod 放入 `instances/<id>/mods/`；也可以直接从面板里的插件市场 / SMAPI mod 市场安装。",
+	},
+	{
+		title: "进入世界",
+		desc: "启动实例后，用《星露谷物语》多人联机连接服务端默认端口 `24642/udp`。房主下线后农场仍由无头服务端持续运转，随时可以重新连入。",
+	},
+];
+---
+
+<MainGridLayout
+	title="下载"
+	description={`下载 ValleyRain（谷雨端）${valleyrain.versionDisplay} —— 原生无头《星露谷物语》多人服务端，Windows x64 / ARM64 自包含发行包。`}
+>
+	<div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+		<div class="card-base z-10 px-9 py-6 relative w-full">
+			<!-- 页面标题 -->
+			<div class="flex flex-col items-start justify-center mb-8">
+				<h1
+					class="text-4xl font-bold text-black/90 dark:text-white/90 mb-2 relative
+						before:w-1 before:h-8 before:rounded-md before:bg-[var(--primary)]
+						before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4"
+				>
+					下载 ValleyRain
+				</h1>
+				<p class="text-lg text-black/60 dark:text-white/60">
+					请仅从本页给出的官方渠道下载。第三方分发版本可能已被修改，请勿使用。
+				</p>
+			</div>
+
+			<!-- 版本状态说明 -->
+			<div class="card-base !p-4 border border-black/5 dark:border-white/5 flex items-start gap-2.5 mb-8">
+				<Icon class="mt-0.5 shrink-0 text-[1.15rem] text-[var(--primary)]" name="material-symbols:info-outline-rounded" />
+				<p class="text-sm leading-relaxed text-black/75 dark:text-white/75">
+					<span class="font-bold">项目状态：</span>ValleyRain 目前是<strong class="text-[var(--primary)]">实验性</strong>项目：
+					原生无头运行、多实例面板、WebUI / TUI、插件系统与 SMAPI mod 市场已可用；完整游戏逻辑（农业、季节推进、NPC、任务、节日等）
+					仍在持续完善，且高度依赖游戏内部实现，游戏版本升级后可能失效。
+				</p>
+			</div>
+
+			<!-- 当前版本 -->
+			<div class="card-base !p-5 border border-black/5 dark:border-white/5 mb-8">
+				<div class="flex flex-col md:flex-row md:items-center gap-5">
+					<div class="flex-1">
+						<div class="flex flex-wrap items-center gap-2 mb-2">
+							<span class="text-2xl font-bold text-black/90 dark:text-white/90">
+								{valleyrain.versionDisplay}
+							</span>
+							<span class="btn-regular h-6 text-xs px-2 rounded-lg">Windows x64 / ARM64</span>
+							<span class="btn-regular h-6 text-xs px-2 rounded-lg">免安装 · 自包含</span>
+							<span class="btn-regular h-6 text-xs px-2 rounded-lg">原生无头</span>
+							<span class="h-6 text-xs px-2 rounded-lg font-bold text-white bg-[var(--primary)]">Apache-2.0</span>
+						</div>
+						<p class="text-sm text-black/60 dark:text-white/60">
+							{valleyrain.name} · 把星露谷搬到服务器上：不跑游戏画面，房主下线农场照常运转。
+							{latestChangelogDate && (
+								<>
+									· 站内更新日志最近一条：<a
+										class="link text-[var(--primary)]"
+										href={changelogHref}>{latestChangelogDate}</a>
+								</>
+							)}
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- 下载按钮 -->
+			<div class="flex flex-wrap gap-3 mb-4">
+				<a
+					href={releaseLinks.githubLatest}
+					target="_blank"
+					rel="noopener"
+					class="inline-flex items-center gap-2 rounded-lg px-6 h-12 font-bold text-white bg-[var(--primary)] hover:opacity-90 transition"
+				>
+					从 GitHub 下载（最新版）
+				</a>
+				<a
+					href={valleyrain.githubReleasesUrl}
+					target="_blank"
+					rel="noopener"
+					class="inline-flex items-center gap-2 rounded-lg px-6 h-12 font-bold border border-black/10 dark:border-white/15 text-black/70 dark:text-white/75 hover:border-[var(--primary)] hover:text-[var(--primary)] transition"
+				>
+					查看全部 Releases
+				</a>
+				<a
+					href={pluginMarketHref}
+					target="_blank"
+					rel="noopener"
+					class="inline-flex items-center gap-2 rounded-lg px-6 h-12 font-bold border border-black/10 dark:border-white/15 text-black/70 dark:text-white/75 hover:border-[var(--primary)] hover:text-[var(--primary)] transition"
+				>
+					浏览插件市场
+				</a>
+			</div>
+			<p class="text-sm text-black/45 dark:text-white/65 mb-10">
+				按钮指向 GitHub Releases 最新版页面与平台插件市场；下载时请选择与系统架构对应的
+				<code>{valleyrain.zipName}</code> 或 <code>{valleyrain.zipNameArm64}</code>。
+			</p>
+
+			<!-- 发行信息 -->
+			<h2
+				class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4"
+			>
+				发行信息
+			</h2>
+			<dl class="mb-10">
+				{
+					releaseRows.map((row) => (
+						<div class="flex flex-col sm:flex-row gap-x-4 gap-y-1 py-3 border-t border-black/5 dark:border-white/5">
+							<dt class="text-sm text-black/45 dark:text-white/65 sm:w-32 sm:shrink-0">
+								{row.label}
+							</dt>
+							<dd class="text-sm text-black/75 dark:text-white/75 break-all">
+								{row.value}
+							</dd>
+						</div>
+					))
+				}
+			</dl>
+
+			<!-- 系统要求 -->
+			<h2
+				class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4"
+			>
+				系统要求
+			</h2>
+			<dl class="mb-10">
+				{
+					systemRequirements.map((item) => (
+						<div class="flex flex-col sm:flex-row gap-x-4 gap-y-1 py-3 border-t border-black/5 dark:border-white/5">
+							<dt class="text-sm text-black/45 dark:text-white/65 sm:w-32 sm:shrink-0">
+								{item.label}
+							</dt>
+							<dd class="text-sm text-black/75 dark:text-white/75">{item.value}</dd>
+						</div>
+					))
+				}
+			</dl>
+
+			<!-- 发行包里有什么 -->
+			<h2
+				class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4"
+			>
+				发行包里有什么
+			</h2>
+			<div class="card-base !p-5 border border-black/5 dark:border-white/5 mb-4">
+				<p class="font-bold text-black/85 dark:text-white/85 mb-2">
+					发行包包含服务端本体、WebUI 与游戏内容资源，解压即用。
+				</p>
+				<p class="text-sm text-black/60 dark:text-white/60">
+					<code>ValleyRain.exe</code> 自带多实例面板、无头服务端与终端主控 TUI；
+					发行包不附带实例插件与 mod，需要时从插件市场或 SMAPI mod 市场安装。
+					本项目永久开源免费，源代码以 Apache License 2.0 开源；游戏程序集仅用于构建与运行本项目，
+					请自行确保拥有合法的《星露谷物语》游戏副本。
+				</p>
+			</div>
+			<dl class="mb-10">
+				{
+					packageContents.map((item) => (
+						<div class="flex flex-col sm:flex-row gap-x-4 gap-y-1 py-3 border-t border-black/5 dark:border-white/5">
+							<dt class="text-sm font-medium text-black/85 dark:text-white/85 sm:w-36 sm:shrink-0">
+								{item.name}
+							</dt>
+							<dd class="text-sm text-black/60 dark:text-white/60">{item.desc}</dd>
+						</div>
+					))
+				}
+			</dl>
+
+			<!-- 安装步骤 -->
+			<h2
+				class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4"
+			>
+				安装步骤
+			</h2>
+			<ol class="mb-4">
+				{
+					installSteps.map((step, index) => (
+						<li class="flex gap-3 py-3 border-t border-black/5 dark:border-white/5">
+							<span class="meta-icon shrink-0 text-sm font-bold">{index + 1}</span>
+							<div>
+								<div class="font-bold text-black/85 dark:text-white/85 mb-1">
+									{step.title}
+								</div>
+								<div
+									class="text-sm text-black/60 dark:text-white/60"
+									set:html={step.desc
+										.replace(/\*\*(.+?)\*\*/g, '<strong class="text-black/80 dark:text-white/80">$1</strong>')
+										.replace(/`(.+?)`/g, '<code>$1</code>')}
+								/>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+			<p class="text-sm text-black/60 dark:text-white/60 mb-10">
+				步骤与站内文章
+				<a class="link text-[var(--primary)]" href={installGuideHref}>《ValleyRain 安装与快速开始》</a>
+				以及文档里的
+				<a class="link text-[var(--primary)]" href={docsUrl("installation")}>安装</a>
+				章节一致，可直接对照阅读。
+			</p>
+
+			<!-- 校验与求助 -->
+			<h2
+				class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4"
+			>
+				校验与求助
+			</h2>
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+				<div class="card-base !p-5 border border-black/5 dark:border-white/5">
+					<div class="font-bold text-black/85 dark:text-white/85 mb-2">校验下载文件</div>
+					<p class="text-sm text-black/60 dark:text-white/60 mb-3">
+						下载完成后用 PowerShell 计算 SHA-256，与 Release 页面公布的值逐位比对：
+					</p>
+					<div class="custom-md">
+						<p><code>Get-FileHash .\{valleyrain.zipName} -Algorithm SHA256</code></p>
+					</div>
+					<p class="text-sm text-black/45 dark:text-white/65 mt-2">
+						本站不展示哈希值本身 —— 请以 Release 页面公布的值为准，避免中间环节被改写。
+					</p>
+				</div>
+				<div class="card-base !p-5 border border-black/5 dark:border-white/5">
+					<div class="font-bold text-black/85 dark:text-white/85 mb-2">遇到问题</div>
+					<ul class="text-sm space-y-2">
+						<li>
+							<a class="link text-[var(--primary)]" href={faqHref}>本站常见问题</a>
+							<span class="text-black/50 dark:text-white/65">（安装 / 无头运行 / 面板 / 插件 / Mod）</span>
+						</li>
+						<li>
+							<a class="link text-[var(--primary)]" href={docsHref}>文档入口</a>
+							<span class="text-black/50 dark:text-white/65">（安装 / 使用 / 排查）</span>
+						</li>
+						<li>
+							<a class="link text-[var(--primary)]" href={valleyrain.githubIssuesUrl} target="_blank" rel="noopener">提交 Issue</a>
+							<span class="text-black/50 dark:text-white/65">（附版本号、系统版本、复现步骤与日志）</span>
+						</li>
+						<li>
+							QQ 群：
+							<a class="link text-[var(--primary)]" href={valleyrain.qqGroupUrl} target="_blank" rel="noopener">{valleyrain.qqGroup}</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<!-- 版本说明 -->
+			<div class="card-base !p-5 border border-black/5 dark:border-white/5 mb-10">
+				<p class="font-bold text-black/85 dark:text-white/85 mb-2">版本说明</p>
+				<p class="text-sm text-black/60 dark:text-white/60">
+					{valleyrain.versionDisplay} 是当前版本：原生无头《星露谷物语》多人服务端，以自包含压缩包发行（<code>{valleyrain.zipName}</code> / <code>{valleyrain.zipNameArm64}</code>）。
+					安装、解压与目录约定都以本页和站内《安装与快速开始》为准；更细的功能说明与排错见
+					<a class="link text-[var(--primary)]" href={docsHref}>文档</a>。
+				</p>
+			</div>
+
+			<!-- 界面预览 -->
+			<h2
+				class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4"
+			>
+				界面预览
+			</h2>
+			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+				{
+					screenshots.map((shot) => (
+						<figure class="card-base !p-0 border border-black/5 dark:border-white/5">
+							<img src={shot.src} alt={shot.alt} class="w-full h-auto" loading="lazy" decoding="async" />
+							<figcaption class="px-4 py-2 text-xs text-black/45 dark:text-white/65">
+								{shot.alt}
+							</figcaption>
+						</figure>
+					))
+				}
+			</div>
+			<p class="text-sm text-black/45 dark:text-white/65 mt-4">
+				截图为项目服务端 WebUI 与多实例面板的真实运行界面。
+			</p>
+		</div>
+	</div>
+</MainGridLayout>
