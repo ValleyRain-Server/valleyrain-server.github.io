@@ -2,7 +2,7 @@
 
 ValleyRain（谷雨端）是一款把《星露谷物语》（Stardew Valley）搬到服务器上的**原生无头多人服务端**：不启动游戏画面与渲染，只以纯控制台方式托管世界与网络同步，让农场在房主下线后继续运转、玩家随时连入。
 
-当前版本 **v0.9.13-alpha** 属于实验性版本，支持 Windows Server Core 与普通 Windows（x64 / ARM64），内置多实例面板、WebUI / TUI、`.vsp` 插件系统、SMAPI mod 兼容与 Forge / Nexus 市场，以 Apache License 2.0 永久开源免费。
+当前版本 **v0.9.13-alpha** 属于早期开发版本，功能尚在完善，可能存在较多 Bug，敬请谅解与包涵。支持 Windows Server Core 与普通 Windows（x64 / ARM64），内置多实例面板、WebUI / TUI、`.vsp` 插件系统、SMAPI mod 兼容与 Forge / Nexus 市场，以 Apache License 2.0 永久开源免费。
 
 ::github{repo="ValleyRain-Server/ValleyRain-Server-Core"}
 

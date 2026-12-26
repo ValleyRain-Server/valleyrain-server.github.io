@@ -268,7 +268,7 @@ export const commentConfig: CommentConfig = {
 
 export const announcementConfig: AnnouncementConfig = {
 	title: "ValleyRain 谷雨端",
-	content: `当前版本 ${VALLEYRAIN.versionDisplay}：原生无头的《星露谷物语》多人服务端，Apache-2.0 开源免费。支持 Windows Server Core / 普通 Windows（x64 / ARM64）；请仅从官方渠道下载。`,
+	content: `当前版本 ${VALLEYRAIN.versionDisplay}：原生无头的《星露谷物语》多人服务端，Apache-2.0 开源免费。当前为早期开发版本，功能尚在完善，可能存在较多 Bug，敬请谅解与包涵；请仅从官方渠道下载。`,
 	closable: false,
 	link: {
 		enable: true,
